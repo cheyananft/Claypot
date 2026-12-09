@@ -45,3 +45,9 @@ Common findings:
   handler.
 - Component defined inside a component: move it to module level.
 - File over 600 lines: move a component, hook or helper into its own file.
+
+## Restaurant architecture
+- Use individual TanStack routes for each restaurant page; shared navigation and introductory video live in RestaurantShell.
+- Keep language and branch selection in root URL search parameters so selections survive navigation.
+- Keep branch-specific menu data in src/lib/menu-data.ts and verify prices and filtering with tests; contact locations remain inert until supplied.
+- Reference the supplied food collection through CDN asset pointers; uncertain dish matches use neutral plate art, not guessed photographs.

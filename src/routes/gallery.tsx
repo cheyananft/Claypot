@@ -1,0 +1,8 @@
+import { createFileRoute } from '@tanstack/react-router';
+import { useEffect,useRef,useState } from 'react';
+import { X } from 'lucide-react';
+import { pageHead,useRestaurant } from '../lib/restaurant';
+import { foodPhotos } from '../lib/food-photos';
+export const Route=createFileRoute('/gallery')({head:()=>pageHead('From our kitchen'),component:Gallery});
+function Gallery(){const {text}=useRestaurant();const [selected,setSelected]=useState<string|null>(null);return <section className="section-wrap"><div className="page-title"><div className="eyebrow">{text('A FEAST FOR THE EYES','目でも楽しむごちそう')}</div><h1>{text('From our kitchen','私たちのキッチンから')}<em>.</em></h1><p>{text('Real dishes. Rich colours. A little inspiration for your next visit.','彩り豊かな料理。次のご来店のヒントに。')}</p></div><div className="gallery-grid">{foodPhotos.map((url,i)=><button key={url} aria-label={text(`View food photo ${i+1}`,`料理の写真 ${i+1} を見る`)} onClick={()=>setSelected(url)}><img src={url} width={550} height={500} loading={i===0?'eager':'lazy'} fetchPriority={i===0?'high':'auto'} alt={text(`The Clay Pot Kitchen food photograph ${i+1}`,`クレイポットキッチンの料理 ${i+1}`)}/><span>↗</span></button>)}</div>{selected && <PhotoDialog url={selected} onClose={()=>setSelected(null)}/>}</section>}
+function PhotoDialog({url,onClose}:{url:string;onClose:()=>void}){const ref=useRef<HTMLDialogElement>(null);const {text}=useRestaurant();useEffect(()=>{ref.current?.showModal()},[]);return <dialog ref={ref} className="photo-dialog" onCancel={onClose}><button aria-label={text('Close photo','写真を閉じる')} className="dialog-close" onClick={onClose}><X/></button><img src={url} width={1000} height={850} alt={text('The Clay Pot Kitchen food photograph','クレイポットキッチンの料理')}/></dialog>}

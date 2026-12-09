@@ -1,0 +1,5 @@
+import { createFileRoute,Link } from '@tanstack/react-router';
+import { CalendarDays,ArrowUpRight } from 'lucide-react';
+import { pageHead,useRestaurant } from '../lib/restaurant';
+export const Route=createFileRoute('/events')({head:()=>pageHead('Events'),component:Events});
+function Events(){const {text,search}=useRestaurant();return <section className="section-wrap"><div className="page-title"><div className="eyebrow">{text('MORE THAN A MEAL','お食事以上のひととき')}</div><h1>{text('Gather around','集いの時間')}<em>.</em></h1><p>{text('Good food. Good company. Moments worth sharing.','おいしい料理と、素敵な仲間。分かち合いたい時間。')}</p></div><div className="events-empty"><CalendarDays size={48}/><h2>{text('Something delicious is on the way.','おいしいお知らせをお楽しみに。')}</h2><p>{text('Our upcoming events will be announced here. Until then, join us at our Fuji or Mishima kitchen.','今後のイベント情報はこちらでお知らせします。富士店・三島店へぜひお越しください。')}</p><Link to="/contact" search={search} className="button primary">{text('Find our kitchens','店舗を見る')}<ArrowUpRight size={18}/></Link></div></section>}
