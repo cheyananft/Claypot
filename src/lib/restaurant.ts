@@ -1,9 +1,16 @@
-import { getRouteApi } from '@tanstack/react-router';
+import { getRouteApi, useNavigate, type RegisteredRouter } from '@tanstack/react-router';
+import type { FileRouteTypes } from '../routeTree.gen';
 export type Branch = 'fuji' | 'mishima';
+// Every page the site has, straight from the generated route tree, so a new page
+// is allowed here without touching this file.
+type RouteTo = FileRouteTypes['to'];
 export function useRestaurant() {
   const api = getRouteApi('__root__');
   const search = api.useSearch();
-  const navigate = api.useNavigate();
+  // A search-only navigate with no `from` keeps the visitor on the page they are reading.
+  // Instantiating the hook with the real route paths is what lets the search reducer
+  // accept the update instead of resolving to the root route's "/".
+  const navigate = useNavigate<RegisteredRouter, RouteTo>();
   const branch: Branch = search.branch === 'mishima' ? 'mishima' : 'fuji';
   const japanese = search.lang === 'ja';
   const text = (en: string, ja: string) => japanese ? ja : en;
